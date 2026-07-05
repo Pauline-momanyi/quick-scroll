@@ -1,0 +1,564 @@
+/* Injected Page-Level CSS for Focus Context-Aware Reading Assistant */
+
+/* Namespace variables to avoid website stylesheet pollution */
+:root {
+  --foc-purple: #8b5cf6;
+  --foc-purple-glow: rgba(139, 92, 246, 0.3);
+  --foc-cyan: #06b6d4;
+  --foc-cyan-glow: rgba(6, 182, 212, 0.3);
+  --foc-orange: #f97316;
+  --foc-orange-glow: rgba(249, 115, 22, 0.3);
+  --foc-bg-glass: rgba(13, 13, 27, 0.88);
+  --foc-border: rgba(255, 255, 255, 0.08);
+}
+
+/* ---------------------------------------------------- */
+/* 1. Deep Work Mode: Sidebar & Footnotes               */
+/* ---------------------------------------------------- */
+
+/* Floating Sidebar Container */
+.focus-sidebar {
+  position: fixed !important;
+  top: 20px !important;
+  right: 20px !important;
+  width: 280px !important;
+  height: calc(100vh - 40px) !important;
+  background: var(--foc-bg-glass) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border: 1px solid var(--foc-border) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5) !important;
+  z-index: 999998 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+  font-family: 'Inter', -apple-system, sans-serif !important;
+  color: #fff !important;
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  transform: translateX(320px); /* Hidden by default */
+}
+
+.focus-sidebar.open {
+  transform: translateX(0);
+}
+
+/* Sidebar Title/Header */
+.focus-sidebar-header {
+  padding: 16px !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between;
+}
+
+.focus-sidebar-header h2 {
+  font-family: 'Orbitron', sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 800 !important;
+  letter-spacing: 1.5px !important;
+  margin: 0 !important;
+  background: linear-gradient(135deg, #fff, #c084fc) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+.focus-sidebar-close {
+  background: none !important;
+  border: none !important;
+  color: #a0aec0 !important;
+  font-size: 18px !important;
+  cursor: pointer !important;
+  padding: 4px !important;
+  line-height: 1 !important;
+}
+
+.focus-sidebar-close:hover {
+  color: #fff !important;
+}
+
+/* Header Lists */
+.focus-sidebar-content {
+  flex: 1 !important;
+  overflow-y: auto !important;
+  padding: 12px !important;
+}
+
+.focus-sidebar-content::-webkit-scrollbar {
+  width: 4px !important;
+}
+.focus-sidebar-content::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1) !important;
+  border-radius: 4px !important;
+}
+
+.focus-toc-item {
+  display: block !important;
+  padding: 8px 10px !important;
+  margin-bottom: 4px !important;
+  font-size: 11px !important;
+  color: #cbd5e1 !important;
+  text-decoration: none !important;
+  border-radius: 8px !important;
+  border-left: 2px solid transparent !important;
+  transition: all 0.2s !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  cursor: pointer !important;
+  text-align: left !important;
+}
+
+.focus-toc-item:hover {
+  background: rgba(255, 255, 255, 0.04) !important;
+  color: #fff !important;
+  padding-left: 12px !important;
+}
+
+.focus-toc-h1 { font-size: 12px !important; font-weight: 600 !important; border-left-color: var(--foc-purple) !important; }
+.focus-toc-h2 { font-size: 11px !important; margin-left: 8px !important; border-left-color: var(--foc-cyan) !important; }
+.focus-toc-h3 { font-size: 10px !important; margin-left: 16px !important; border-left-color: var(--foc-orange) !important; opacity: 0.8 !important; }
+
+/* Injected Sidebar Toggle Tab */
+.focus-sidebar-toggle-btn {
+  position: fixed !important;
+  top: 40px !important;
+  right: 0 !important;
+  background: var(--foc-bg-glass) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  border: 1px solid var(--foc-border) !important;
+  border-right: none !important;
+  border-radius: 8px 0 0 8px !important;
+  color: #fff !important;
+  padding: 10px 12px !important;
+  cursor: pointer !important;
+  z-index: 999997 !important;
+  box-shadow: -4px 4px 12px rgba(0, 0, 0, 0.3) !important;
+  font-family: 'Orbitron', sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: 1px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  transition: all 0.2s !important;
+}
+
+.focus-sidebar-toggle-btn:hover {
+  background: rgba(20, 20, 40, 0.9) !important;
+  padding-right: 16px !important;
+}
+
+/* AI Inline Summarizer trigger */
+.focus-para-ai-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  background: rgba(139, 92, 246, 0.2) !important;
+  border: 1px solid rgba(139, 92, 246, 0.4) !important;
+  border-radius: 4px !important;
+  padding: 1px 5px !important;
+  font-size: 9px !important;
+  font-weight: 600 !important;
+  margin-left: 6px !important;
+  vertical-align: middle !important;
+  opacity: 0 !important;
+  transition: opacity 0.2s, background 0.2s !important;
+  user-select: none !important;
+  color: #d8b4fe !important;
+  font-family: 'Orbitron', sans-serif !important;
+  letter-spacing: 0.5px !important;
+  line-height: 1.2 !important;
+}
+
+p:hover .focus-para-ai-btn {
+  opacity: 0.8 !important;
+}
+
+.focus-para-ai-btn:hover {
+  opacity: 1 !important;
+  background: rgba(139, 92, 246, 0.4) !important;
+  box-shadow: 0 0 6px var(--foc-purple-glow) !important;
+}
+
+/* Glowing Highlights */
+.focus-highlight {
+  background: linear-gradient(120deg, rgba(139, 92, 246, 0.2) 0%, rgba(6, 182, 212, 0.2) 100%) !important;
+  border-bottom: 2px dotted var(--foc-purple) !important;
+  padding: 1px 0 !important;
+  border-radius: 2px !important;
+}
+
+/* Footnote Blocks */
+.focus-footnote-block {
+  display: block !important;
+  background: rgba(15, 15, 30, 0.95) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  border-left: 3px solid var(--foc-purple) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.05) !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.05) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+  border-radius: 0 8px 8px 0 !important;
+  padding: 12px 16px !important;
+  margin: 12px 0 16px 24px !important;
+  max-width: 650px !important;
+  font-size: 12.5px !important;
+  line-height: 1.6 !important;
+  color: #cbd5e1 !important;
+  font-family: Georgia, Cambria, "Times New Roman", Times, serif !important;
+  font-style: italic !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25) !important;
+  animation: focusSlideDown 0.3s ease-out forwards !important;
+  position: relative !important;
+}
+
+@keyframes focusSlideDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.focus-footnote-block strong {
+  color: var(--foc-purple) !important;
+  font-family: 'Orbitron', sans-serif !important;
+  font-size: 10px !important;
+  letter-spacing: 0.5px !important;
+  font-style: normal !important;
+}
+
+.focus-footnote-close {
+  position: absolute !important;
+  top: 8px !important;
+  right: 8px !important;
+  background: none !important;
+  border: none !important;
+  color: var(--foc-purple) !important;
+  font-size: 12px !important;
+  cursor: pointer !important;
+  opacity: 0.6 !important;
+}
+.focus-footnote-close:hover {
+  opacity: 1 !important;
+}
+
+/* ---------------------------------------------------- */
+/* 2. Presenter Mode: Teleprompter Full-Screen          */
+/* ---------------------------------------------------- */
+
+.focus-presenter-overlay {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  background: #020205 !important;
+  z-index: 999999 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  color: #ffffff !important;
+}
+
+/* Text Scroll Chamber */
+.focus-presenter-chamber {
+  flex: 1 !important;
+  overflow-y: scroll !important;
+  padding: 60px 20px 200px 20px !important;
+  scroll-behavior: auto !important;
+  display: flex !important;
+  justify-content: center !important;
+}
+
+.focus-presenter-chamber::-webkit-scrollbar {
+  width: 8px !important;
+}
+.focus-presenter-chamber::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15) !important;
+  border-radius: 4px !important;
+}
+
+.focus-presenter-content {
+  width: 100% !important;
+  max-width: 800px !important;
+  font-size: 36px; /* Removed !important to allow dynamic JS styling resizing */
+  line-height: 1.8 !important;
+  font-weight: 500 !important;
+  color: #e2e8f0 !important;
+  text-align: center !important;
+  transition: transform 0.1s !important;
+}
+
+/* Horizontal flip for mirror prompter glass reflection */
+.focus-presenter-mirror {
+  transform: scaleX(-1) !important;
+}
+
+/* Teleprompter In-Screen Floating Controller */
+.focus-presenter-controller {
+  position: fixed !important;
+  bottom: 24px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  background: rgba(13, 13, 27, 0.9) !important;
+  backdrop-filter: blur(12px) !important;
+  border: 1px solid var(--foc-border) !important;
+  border-radius: 40px !important;
+  padding: 8px 24px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 20px !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5) !important;
+  z-index: 1000000 !important;
+  color: #fff !important;
+  font-family: 'Orbitron', sans-serif !important;
+  font-size: 11px !important;
+}
+
+.focus-ctrl-btn {
+  background: none !important;
+  border: none !important;
+  color: #fff !important;
+  cursor: pointer !important;
+  font-size: 16px !important;
+  padding: 6px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 50% !important;
+  transition: background 0.2s !important;
+}
+
+.focus-ctrl-btn:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+
+.focus-ctrl-btn.exit-btn {
+  color: #f43f5e !important;
+}
+
+.focus-ctrl-slider-group {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+.focus-ctrl-slider {
+  -webkit-appearance: none !important;
+  width: 100px !important;
+  height: 4px !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+  border-radius: 2px !important;
+}
+.focus-ctrl-slider::-webkit-slider-thumb {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  width: 10px !important;
+  height: 10px !important;
+  border-radius: 50% !important;
+  background: var(--foc-cyan) !important;
+  cursor: pointer !important;
+}
+
+/* Presenter Focus Line Marker in screen middle */
+.focus-presenter-guide-line {
+  position: absolute !important;
+  top: 50% !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 50px !important;
+  transform: translateY(-50%) !important;
+  background: rgba(6, 182, 212, 0.04) !important;
+  border-top: 1px dashed rgba(6, 182, 212, 0.2) !important;
+  border-bottom: 1px dashed rgba(6, 182, 212, 0.2) !important;
+  pointer-events: none !important;
+  z-index: 999999 !important;
+}
+
+/* ---------------------------------------------------- */
+/* 3. Doom-Scroll Defender: Gravity Well Lock           */
+/* ---------------------------------------------------- */
+
+.focus-defender-overlay {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  background: rgba(3, 3, 8, 0.8) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  z-index: 10000000 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-family: 'Inter', sans-serif !important;
+  color: #ffffff !important;
+  animation: focusFadeIn 0.5s ease-out forwards !important;
+}
+
+@keyframes focusFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.focus-defender-card {
+  background: rgba(15, 15, 35, 0.75) !important;
+  border: 1px solid var(--foc-orange) !important;
+  border-radius: 20px !important;
+  padding: 32px !important;
+  max-width: 420px !important;
+  width: 90% !important;
+  text-align: center !important;
+  box-shadow: 0 0 40px rgba(249, 115, 22, 0.25) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 20px !important;
+  animation: focusScaleUp 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards !important;
+}
+
+@keyframes focusScaleUp {
+  from { transform: scale(0.9); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.focus-defender-icon {
+  font-size: 40px !important;
+  animation: focusSpin 8s linear infinite !important;
+}
+
+@keyframes focusSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.focus-defender-card h2 {
+  font-family: 'Orbitron', sans-serif !important;
+  font-size: 18px !important;
+  font-weight: 800 !important;
+  color: var(--foc-orange) !important;
+  letter-spacing: 1px !important;
+  margin: 0 !important;
+}
+
+.focus-defender-card p {
+  font-size: 13px !important;
+  line-height: 1.6 !important;
+  color: #cbd5e1 !important;
+  margin: 0 !important;
+}
+
+.focus-defender-actions {
+  display: flex !important;
+  gap: 12px !important;
+  width: 100% !important;
+  margin-top: 8px !important;
+}
+
+.focus-defender-btn {
+  flex: 1 !important;
+  padding: 12px !important;
+  border-radius: 12px !important;
+  font-family: 'Orbitron', sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  transition: all 0.2s !important;
+}
+
+.focus-defender-btn.rescue-btn {
+  background: var(--foc-orange) !important;
+  border: none !important;
+  color: #fff !important;
+  box-shadow: 0 4px 14px rgba(249, 115, 22, 0.3) !important;
+}
+.focus-defender-btn.rescue-btn:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 18px rgba(249, 115, 22, 0.4) !important;
+}
+
+.focus-defender-btn.close-btn {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  color: #cbd5e1 !important;
+}
+.focus-defender-btn.close-btn:hover {
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: #fff !important;
+}
+
+/* ---------------------------------------------------- */
+/* 4. Shared Webpage Auto-Scroller Control Widget      */
+/* ---------------------------------------------------- */
+.focus-page-scroller-bar {
+  position: fixed !important;
+  bottom: 24px !important;
+  right: 24px !important;
+  background: rgba(13, 13, 27, 0.9) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  border: 1px solid var(--foc-border) !important;
+  border-radius: 30px !important;
+  padding: 6px 16px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5) !important;
+  z-index: 999999 !important;
+  color: #fff !important;
+  font-family: 'Orbitron', sans-serif !important;
+  font-size: 11px !important;
+}
+.focus-scroller-title {
+  font-weight: 800 !important;
+  letter-spacing: 0.5px !important;
+  opacity: 0.8 !important;
+  color: var(--foc-purple) !important;
+}
+.focus-scroller-play-btn {
+  background: var(--foc-purple) !important;
+  border: none !important;
+  color: #fff !important;
+  cursor: pointer !important;
+  width: 26px !important;
+  height: 26px !important;
+  border-radius: 50% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 10px !important;
+  line-height: 1 !important;
+  transition: transform 0.2s !important;
+}
+.focus-scroller-play-btn:hover {
+  transform: scale(1.1) !important;
+}
+.focus-scroller-speed-lbl {
+  opacity: 0.8 !important;
+  font-size: 10px !important;
+  min-width: 45px !important;
+  text-align: center !important;
+}
+.focus-scroller-minus-btn, .focus-scroller-plus-btn {
+  background: rgba(255, 255, 255, 0.1) !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  color: #fff !important;
+  cursor: pointer !important;
+  width: 20px !important;
+  height: 20px !important;
+  border-radius: 50% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 11px !important;
+  line-height: 1 !important;
+  transition: background 0.2s, transform 0.2s !important;
+  padding: 0 !important;
+}
+.focus-scroller-minus-btn:hover, .focus-scroller-plus-btn:hover {
+  background: rgba(255, 255, 255, 0.25) !important;
+  transform: scale(1.15) !important;
+}
+

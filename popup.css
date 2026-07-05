@@ -1,0 +1,427 @@
+:root {
+  --font-main: 'Inter', sans-serif;
+  --font-title: 'Orbitron', sans-serif;
+  
+  --bg-deep: #05050f;
+  --bg-card: rgba(15, 15, 35, 0.65);
+  --border-color: rgba(255, 255, 255, 0.08);
+  
+  /* Cosmic color palette */
+  --purple: #8b5cf6;
+  --purple-glow: rgba(139, 92, 246, 0.35);
+  --cyan: #06b6d4;
+  --cyan-glow: rgba(6, 182, 212, 0.35);
+  --orange: #f97316;
+  --orange-glow: rgba(249, 115, 22, 0.35);
+  
+  --text-primary: #ffffff;
+  --text-secondary: #a0aec0;
+  --text-muted: #718096;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 320px;
+  background-color: var(--bg-deep);
+  color: var(--text-primary);
+  font-family: var(--font-main);
+  font-size: 13px;
+  overflow: hidden;
+  padding: 12px;
+}
+
+/* App container with glassmorphic cards */
+.app-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Header styling */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  padding-bottom: 12px;
+}
+
+.logo-area {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-sphere {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--purple), var(--cyan));
+  box-shadow: 0 0 12px var(--purple-glow);
+  position: relative;
+  animation: pulseLogo 3s ease-in-out infinite alternate;
+}
+
+@keyframes pulseLogo {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 12px var(--purple-glow);
+  }
+  100% {
+    transform: scale(1.08);
+    box-shadow: 0 0 18px var(--cyan-glow);
+  }
+}
+
+.cosmic-title {
+  font-family: var(--font-title);
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  background: linear-gradient(to right, #fff, #a78bfa);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.sub-title {
+  font-family: var(--font-title);
+  font-size: 8px;
+  color: var(--text-muted);
+  letter-spacing: 2px;
+  display: block;
+}
+
+/* Mode Selector Grid */
+.mode-selector {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.mode-card {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: 12px;
+  padding: 10px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.mode-card:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.12);
+  transform: translateY(-2px);
+}
+
+.mode-icon {
+  font-size: 18px;
+}
+
+.mode-label {
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+/* Active Mode Highlight Borders */
+.mode-card[data-mode="deep-work"].active {
+  border-color: var(--purple);
+  background: rgba(139, 92, 246, 0.08);
+  box-shadow: 0 0 10px var(--purple-glow);
+}
+.mode-card[data-mode="deep-work"].active .mode-label {
+  color: var(--purple);
+  font-weight: 600;
+}
+
+.mode-card[data-mode="presenter"].active {
+  border-color: var(--cyan);
+  background: rgba(6, 182, 212, 0.08);
+  box-shadow: 0 0 10px var(--cyan-glow);
+}
+.mode-card[data-mode="presenter"].active .mode-label {
+  color: var(--cyan);
+  font-weight: 600;
+}
+
+.mode-card[data-mode="defender"].active {
+  border-color: var(--orange);
+  background: rgba(249, 115, 22, 0.08);
+  box-shadow: 0 0 10px var(--orange-glow);
+}
+.mode-card[data-mode="defender"].active .mode-label {
+  color: var(--orange);
+  font-weight: 600;
+}
+
+/* Settings Panels */
+.settings-area {
+  min-height: 175px;
+}
+
+.settings-panel {
+  display: none;
+  flex-direction: column;
+  gap: 12px;
+  animation: fadeIn 0.3s ease-out forwards;
+}
+
+.settings-panel.active {
+  display: flex;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.panel-header h3 {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.description {
+  font-size: 11px;
+  color: var(--text-secondary);
+  line-height: 1.45;
+  margin-bottom: 4px;
+}
+
+/* Custom inputs, sliders, and form-groups */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.cosmic-input {
+  width: 100%;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  padding: 8px 12px;
+  color: var(--text-primary);
+  font-family: var(--font-main);
+  font-size: 12px;
+  transition: all 0.2s;
+}
+
+.cosmic-input:focus {
+  outline: none;
+  border-color: rgba(255, 255, 255, 0.25);
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.08);
+}
+
+.help-text {
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+/* Switch Styles */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 36px;
+  height: 20px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(255, 255, 255, 0.08);
+  transition: .3s;
+  border-radius: 20px;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 14px;
+  width: 14px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  transition: .3s;
+  border-radius: 50%;
+}
+
+input:checked + .slider {
+  background-color: var(--cyan);
+}
+
+#panel-deep-work input:checked + .slider {
+  background-color: var(--purple);
+}
+
+#panel-defender input:checked + .slider {
+  background-color: var(--orange);
+}
+
+input:checked + .slider:before {
+  transform: translateX(16px);
+}
+
+/* Range Sliders */
+.slider-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.slider-header span {
+  font-size: 11px;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.cosmic-range {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 4px;
+  outline: none;
+}
+
+.cosmic-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #ffffff;
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+
+.cosmic-range::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+#panel-presenter .cosmic-range::-webkit-slider-thumb {
+  background: var(--cyan);
+  box-shadow: 0 0 6px var(--cyan);
+}
+
+#panel-defender .cosmic-range::-webkit-slider-thumb {
+  background: var(--orange);
+  box-shadow: 0 0 6px var(--orange);
+}
+
+/* Checkbox Styles */
+.checkbox-group {
+  margin-top: 4px;
+}
+
+.cosmic-checkbox-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 11px;
+  color: var(--text-secondary);
+  user-select: none;
+}
+
+.cosmic-checkbox-container input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+
+.checkbox-checkmark {
+  height: 16px;
+  width: 16px;
+  background-color: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 4px;
+  display: inline-block;
+  position: relative;
+  transition: all 0.2s;
+}
+
+.cosmic-checkbox-container:hover input ~ .checkbox-checkmark {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.cosmic-checkbox-container input:checked ~ .checkbox-checkmark {
+  background-color: var(--cyan);
+  border-color: var(--cyan);
+}
+
+.checkbox-checkmark:after {
+  content: "";
+  position: absolute;
+  display: none;
+  left: 5px;
+  top: 2px;
+  width: 4px;
+  height: 8px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.cosmic-checkbox-container input:checked ~ .checkbox-checkmark:after {
+  display: block;
+}
+
+/* Footer status sync info */
+.footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.04);
+  padding-top: 10px;
+  text-align: center;
+}
+
+#status-text {
+  font-size: 9px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: color 0.3s;
+}
+
+#status-text.saved {
+  color: var(--cyan);
+}

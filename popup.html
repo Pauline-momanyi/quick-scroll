@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Focus Assistant</title>
+  <!-- Google Fonts: Orbitron & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Orbitron:wght@600;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app-card">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo-area">
+        <div class="logo-sphere"></div>
+        <div>
+          <h1 class="cosmic-title">FOCUS</h1>
+          <span class="sub-title">READING ASSISTANT</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mode Selector Cards -->
+    <section class="mode-selector">
+      <div class="mode-card" id="mode-deep-work" data-mode="deep-work">
+        <div class="mode-icon">🧠</div>
+        <span class="mode-label">Deep Work</span>
+      </div>
+      <div class="mode-card" id="mode-presenter" data-mode="presenter">
+        <div class="mode-icon">🎤</div>
+        <span class="mode-label">Presenter</span>
+      </div>
+      <div class="mode-card" id="mode-defender" data-mode="defender">
+        <div class="mode-icon">🛡️</div>
+        <span class="mode-label">Defender</span>
+      </div>
+    </section>
+
+    <!-- Mode Details Settings panels -->
+    <main class="settings-area">
+      <!-- Deep Work Mode Settings -->
+      <div class="settings-panel active" id="panel-deep-work">
+        <div class="panel-header">
+          <h3>Deep Work Mode</h3>
+          <label class="switch">
+            <input type="checkbox" id="toggle-deep-work">
+            <span class="slider"></span>
+          </label>
+        </div>
+        <p class="description">Scans headers to build a Table of Contents sidebar. Hover paragraphs and click ✨ to highlight key sentences and inject an AI footnote summary.</p>
+        
+        <div class="form-group">
+          <label for="gemini-key">Gemini API Key</label>
+          <input type="password" id="gemini-key" placeholder="AIzaSy..." class="cosmic-input">
+          <small class="help-text">Saved locally. Leave empty to use local simulated summaries.</small>
+        </div>
+
+        <div class="checkbox-group" style="margin-top: 8px;">
+          <label class="cosmic-checkbox-container">
+            <input type="checkbox" id="deep-work-autoscroll">
+            <span class="checkbox-checkmark"></span>
+            Enable Webpage Auto-Scroll
+          </label>
+        </div>
+
+        <div class="form-group" id="deep-work-speed-group" style="margin-top: 12px;">
+          <div class="slider-header">
+            <label for="deep-work-scroll-speed">Auto-Scroll Speed</label>
+            <span id="deep-work-speed-val">15 px/s</span>
+          </div>
+          <input type="range" id="deep-work-scroll-speed" min="5" max="60" value="15" class="cosmic-range">
+        </div>
+      </div>
+
+      <!-- Presenter Mode Settings -->
+      <div class="settings-panel" id="panel-presenter">
+        <div class="panel-header">
+          <h3>Presenter Mode</h3>
+          <label class="switch">
+            <input type="checkbox" id="toggle-presenter">
+            <span class="slider"></span>
+          </label>
+        </div>
+        <p class="description">Launches a clean full-screen teleprompter reading view with auto-scrolling capabilities and optional camera mirroring.</p>
+
+        <div class="form-group">
+          <div class="slider-header">
+            <label for="scroll-speed">Auto-Scroll Speed</label>
+            <span id="speed-val">15 px/s</span>
+          </div>
+          <input type="range" id="scroll-speed" min="5" max="60" value="15" class="cosmic-range">
+        </div>
+
+        <div class="checkbox-group">
+          <label class="cosmic-checkbox-container">
+            <input type="checkbox" id="mirror-text">
+            <span class="checkbox-checkmark"></span>
+            Mirror Text (Horizontal Flip)
+          </label>
+        </div>
+      </div>
+
+      <!-- Defender Mode Settings -->
+      <div class="settings-panel" id="panel-defender">
+        <div class="panel-header">
+          <h3>Defender Mode</h3>
+          <label class="switch">
+            <input type="checkbox" id="toggle-defender">
+            <span class="slider"></span>
+          </label>
+        </div>
+        <p class="description">Monitors social media scroll distance. Triggers a cosmic gravity lock once scroll exceeds limits to break doom-scrolling loops.</p>
+
+        <div class="form-group">
+          <label for="danger-urls">Danger Lists (Domains)</label>
+          <input type="text" id="danger-urls" placeholder="reddit.com, x.com, twitter.com" class="cosmic-input">
+          <small class="help-text">Comma-separated domain values.</small>
+        </div>
+
+        <div class="form-group">
+          <div class="slider-header">
+            <label for="scroll-limit">Scroll Limit (Viewports)</label>
+            <span id="limit-val">5 viewports</span>
+          </div>
+          <input type="range" id="scroll-limit" min="1" max="15" value="5" class="cosmic-range">
+        </div>
+
+        <div class="checkbox-group" style="margin-top: 8px;">
+          <label class="cosmic-checkbox-container">
+            <input type="checkbox" id="defender-autoscroll">
+            <span class="checkbox-checkmark"></span>
+            Enable Webpage Auto-Scroll
+          </label>
+        </div>
+
+        <div class="form-group" id="defender-speed-group" style="margin-top: 12px;">
+          <div class="slider-header">
+            <label for="defender-scroll-speed">Auto-Scroll Speed</label>
+            <span id="defender-speed-val">15 px/s</span>
+          </div>
+          <input type="range" id="defender-scroll-speed" min="5" max="60" value="15" class="cosmic-range">
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <span id="status-text">Settings synced successfully</span>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

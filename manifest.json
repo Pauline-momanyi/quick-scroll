@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Context-Aware Reading Assistant",
+  "version": "1.0.0",
+  "description": "Adapts your browser between Deep Work research, Presenter teleprompter, and Doom-Scroll Defender.",
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://generativelanguage.googleapis.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["content.css"]
+    }
+  ]
+}
